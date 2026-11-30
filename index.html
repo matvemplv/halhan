@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELLY HANSEN — Концепция ребрендинга</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0d131a;
+            --bg-secondary: #4a5a6a;
+            --accent: #d92b2b;
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(13, 19, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo img {
+            height: 36px;
+            width: auto;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: var(--transition);
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .header-nav a:hover {
+            color: var(--text-light);
+            background: rgba(148, 163, 184, 0.1);
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 700px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border-color: rgba(148, 163, 184, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .card:hover img {
+            transform: scale(1.02);
+        }
+
+        .card-label {
+            padding: 1rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .grid-6 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-6 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 6rem 2rem;
+            overflow: hidden;
+        }
+
+        .hero-bg-top {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-bg-corner {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            width: 180px;
+            height: auto;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-top {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-top p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .hero-center {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-center img {
+            height: 120px;
+            width: auto;
+            margin-bottom: 2rem;
+        }
+
+        .hero-center h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .hero-center p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero-footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            width: 100%;
+            max-width: 900px;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(148, 163, 184, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-footer-left, .hero-footer-right {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .hero-footer-right {
+            text-align: right;
+        }
+
+        .hero-footer-left p, .hero-footer-right p {
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-footer-left strong {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Color Palette */
+        .palette {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .palette-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .palette-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .palette-swatch {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            border: 2px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .palette-label {
+            font-size: 0.75rem;
+            font-family: 'Space Grotesk', monospace;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        .copy-toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 2000;
+            pointer-events: none;
+        }
+
+        .copy-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Logo Cards */
+        .logo-card {
+            padding: 3rem;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .logo-card-light {
+            background: var(--text-light);
+        }
+
+        .logo-card-dark {
+            background: var(--bg-primary);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        .logo-card img {
+            height: 100px;
+            width: auto;
+        }
+
+        /* Model Viewer */
+        .model-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            position: relative;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 460px;
+            background: #131b24;
+            border-radius: var(--radius);
+        }
+
+        model-viewer:not(:defined) {
+            background: #131b24 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%2394a3b8" font-family="sans-serif" font-size="14">Загрузка 3D...</text></svg>') center center no-repeat;
+        }
+
+        .model-error {
+            width: 100%;
+            height: 460px;
+            background: #131b24;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .model-caption {
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 19, 26, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            cursor: zoom-out;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 48px;
+            height: 48px;
+            background: rgba(148, 163, 184, 0.1);
+            border: none;
+            border-radius: 50%;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            background: var(--accent);
+        }
+
+        /* Section 09 Gallery */
+        .gallery-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .gallery-grid .card {
+            margin-bottom: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-footer {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .hero-footer-right {
+                text-align: left;
+            }
+
+            .section {
+                padding: 5rem 1.5rem;
+            }
+
+            .header {
+                padding: 0 1rem;
+            }
+
+            .header-nav {
+                display: none;
+            }
+        }
+
+        /* Ornaments Grid */
+        .ornament-card {
+            background: var(--text-light);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .ornament-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .ornament-card-dark {
+            background: var(--bg-primary);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        .ornament-card img {
+            max-width: 100%;
+            max-height: 140px;
+            object-fit: contain;
+        }
+
+        /* Docs Grid */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Merch Grid */
+        .merch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 968px) {
+            .merch-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 568px) {
+            .merch-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-logo">
+            <img src="logo_light.png" alt="Helly Hansen">
+        </div>
+        <nav class="header-nav">
+            <a href="#hero">Главная</a>
+            <a href="#mindmap">Ментальная карта</a>
+            <a href="#moodboard">Мудборд</a>
+            <a href="#modules">Модули</a>
+            <a href="#font">Шрифт</a>
+            <a href="#logo-variants">Варианты</a>
+            <a href="#logo-final">Логотип</a>
+            <a href="#ornaments">Орнаменты</a>
+            <a href="#card">Визитка</a>
+            <a href="#docs">Документация</a>
+            <a href="#merch">Мерч</a>
+        </nav>
+        <div class="progress-bar" id="progressBar"></div>
+    </header>
+
+    <!-- Copy Toast -->
+    <div class="copy-toast" id="copyToast">HEX скопирован!</div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img src="" alt="" id="lightboxImg">
+    </div>
+
+    <!-- SLIDE 01 — Hero -->
+    <section class="hero section" id="hero">
+        <img src="ornament_ribbon_light.png" alt="" class="hero-bg-top">
+        <img src="ornament_corner_light.png" alt="" class="hero-bg-corner">
+        
+        <div class="hero-top">
+            <p>Компьютерная академия ТОП • Предмет: Проектная графика-25</p>
+        </div>
+
+        <div class="hero-center">
+            <img src="logo_light.png" alt="Helly Hansen">
+            <h1>HELLY HANSEN</h1>
+            <p>Концепция ребрендинга: морской утилити и скандинавский минимализм</p>
+        </div>
+
+        <div class="hero-footer">
+            <div class="hero-footer-left">
+                <p>Выполнил: <strong>Матвеев Максим</strong></p>
+                <p>Преподаватель: <strong>Сысоева Марина Андреевна</strong></p>
+            </div>
+            <div class="hero-footer-right">
+                <p>Москва, 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 02 — Mental Map -->
+    <section class="section" id="mindmap">
+        <div class="section-inner fade-in">
+            <div class="section-number">02 / Ментальная карта</div>
+            <h2 class="section-title">Ментальная карта</h2>
+            <p class="section-description">Ассоциативный поиск визуального языка бренда: Норвегия, морская экипировка, карабины и тросы, индустриальная геометрия, суровые северные условия, утилитарность и функциональность.</p>
+            <div class="card" onclick="openLightbox('mindmap.png')">
+                <img src="mindmap.png" alt="Ментальная карта">
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 03 — Moodboard -->
+    <section class="section" id="moodboard">
+        <div class="section-inner fade-in">
+            <div class="section-number">03 / Мудборд</div>
+            <h2 class="section-title">Мудборд</h2>
+            <p class="section-description">Визуальное настроение проекта: штормовое море, технологичная верхняя одежда, контраст холодной стали и исторического красного акцента, индустриальные текстуры, скандинавская природа.</p>
+            <div class="card" onclick="openLightbox('moodboard.png')">
+                <img src="moodboard.png" alt="Мудборд">
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 04 — Modules -->
+    <section class="section" id="modules">
+        <div class="section-inner fade-in">
+            <div class="section-number">04 / Модули и графическая основа</div>
+            <h2 class="section-title">Модули и графическая основа</h2>
+            <p class="section-description">Фирменная графика строится на базе геометрических модулей, вдохновлённых такелажем парусных судов и альпинистскими карабинами. Модульная система обеспечивает гибкость и узнаваемость.</p>
+            <div class="card" onclick="openLightbox('modules.png')">
+                <img src="modules.png" alt="Модули">
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 05 — Font -->
+    <section class="section" id="font">
+        <div class="section-inner fade-in">
+            <div class="section-number">05 / Модульный шрифт и леттеринг</div>
+            <h2 class="section-title">Модульный шрифт и леттеринг</h2>
+            <p class="section-description">Кастомный акцидентный алфавит для бренда Helly Hansen, построенный на тех же геометрических модулях. Шрифт используется для крупных надписей, логотипов и акцентной типографики.</p>
+            <div class="card" onclick="openLightbox('font.png')">
+                <img src="font.png" alt="Модульный шрифт">
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 06 — Logo Variants -->
+    <section class="section" id="logo-variants">
+        <div class="section-inner fade-in">
+            <div class="section-number">06 / Поиски и вариации знака</div>
+            <h2 class="section-title">Поиски и вариации знака</h2>
+            <p class="section-description">Этап проектирования визуального знака без текстовой части. Исследованы десятки вариантов монограммы HH, основанной на геометрических модулях и отсылках к морской тематике.</p>
+            <div class="card" onclick="openLightbox('logo_variants.png')">
+                <img src="logo_variants.png" alt="Варианты логотипа">
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 07 — Final Logo -->
+    <section class="section" id="logo-final">
+        <div class="section-inner fade-in">
+            <div class="section-number">07 / Финальный логотип HH</div>
+            <h2 class="section-title">Финальный логотип HH</h2>
+            <p class="section-description">Итоговая монограмма сочетает устойчивость конструкции, отсылку к сцепке карабинов и строгую геометрию. Знак работает в любом масштабе — от визитки до фасада здания.</p>
+            
+            <div class="grid-2" style="margin-bottom: 2rem;">
+                <div class="logo-card logo-card-light">
+                    <img src="logo_dark.png" alt="Тёмный логотип на светлом">
+                </div>
+                <div class="logo-card logo-card-dark">
+                    <img src="logo_light.png" alt="Светлый логотип на тёмном">
+                </div>
+            </div>
+
+            <div class="palette">
+                <div class="palette-item" onclick="copyColor('#0d131a')">
+                    <div class="palette-swatch" style="background: #0d131a;"></div>
+                    <span class="palette-label">#0d131a</span>
+                </div>
+                <div class="palette-item" onclick="copyColor('#4a5a6a')">
+                    <div class="palette-swatch" style="background: #4a5a6a;"></div>
+                    <span class="palette-label">#4a5a6a</span>
+                </div>
+                <div class="palette-item" onclick="copyColor('#d92b2b')">
+                    <div class="palette-swatch" style="background: #d92b2b;"></div>
+                    <span class="palette-label">#d92b2b</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 08 — Ornaments -->
+    <section class="section" id="ornaments">
+        <div class="section-inner fade-in">
+            <div class="section-number">08 / Система орнаментов</div>
+            <h2 class="section-title">Система орнаментов</h2>
+            <p class="section-description">Три типа паттернов на основе карабинов на тросе: ленточный (для горизонтальных композиций), квадратный (для фонов и упаковок) и угловой (для декоративных акцентов в углах).</p>
+            
+            <div class="grid-6">
+                <div class="ornament-card" onclick="openLightbox('ornament_ribbon_light.png')">
+                    <img src="ornament_ribbon_light.png" alt="Ленточный орнамент (светлый)">
+                </div>
+                <div class="ornament-card ornament-card-dark" onclick="openLightbox('ornament_ribbon_dark.png')">
+                    <img src="ornament_ribbon_dark.png" alt="Ленточный орнамент (тёмный)">
+                </div>
+                <div class="ornament-card" onclick="openLightbox('ornament_square_light.png')">
+                    <img src="ornament_square_light.png" alt="Квадратный орнамент (светлый)">
+                </div>
+                <div class="ornament-card ornament-card-dark" onclick="openLightbox('ornament_square_dark.png')">
+                    <img src="ornament_square_dark.png" alt="Квадратный орнамент (тёмный)">
+                </div>
+                <div class="ornament-card" onclick="openLightbox('ornament_corner_light.png')">
+                    <img src="ornament_corner_light.png" alt="Угловой орнамент (светлый)">
+                </div>
+                <div class="ornament-card ornament-card-dark" onclick="openLightbox('ornament_corner_dark.png')">
+                    <img src="ornament_corner_dark.png" alt="Угловой орнамент (тёмный)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 09 — Business Card -->
+    <section class="section" id="card">
+        <div class="section-inner fade-in">
+            <div class="section-number">09 / Фирменная визитка</div>
+            <h2 class="section-title">Фирменная визитка</h2>
+            <p class="section-description">Персональная визитка дизайнера в фирменном стиле Helly Hansen. Покрутите 3D-модель мышкой для детального рассмотрения, а ниже — фотомокап и развёртки лицевой и оборотной сторон.</p>
+            
+            <div class="grid-2">
+                <div>
+                    <div class="model-container" id="modelContainer">
+                        <model-viewer 
+                            id="modelViewer"
+                            src="card.glb" 
+                            alt="3D визитка Helly Hansen" 
+                            auto-rotate 
+                            camera-controls 
+                            shadow-intensity="1"
+                            exposure="1"
+                            shadow-softness="1"
+                            environment-image="neutral"
+                            interaction-prompt="none"
+                            style="width: 100%; height: 460px; background: #131b24; border-radius: 12px;">
+                        </model-viewer>
+                    </div>
+                    <p class="model-caption">Покрутите 3D-визитку мышкой</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="card" onclick="openLightbox('card_mockup.png')">
+                        <img src="card_mockup.png" alt="Фотомокап визитки">
+                    </div>
+                    <div class="grid-2">
+                        <div class="card" onclick="openLightbox('card_front.png')">
+                            <img src="card_front.png" alt="Лицевая сторона">
+                            <div class="card-label">Лицевая</div>
+                        </div>
+                        <div class="card" onclick="openLightbox('card_back.png')">
+                            <img src="card_back.png" alt="Оборотная сторона">
+                            <div class="card-label">Оборотная</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 10 — Documentation -->
+    <section class="section" id="docs">
+        <div class="section-inner fade-in">
+            <div class="section-number">10 / Деловая документация и носители</div>
+            <h2 class="section-title">Деловая документация и носители</h2>
+            <p class="section-description">Фирменный конверт, пригласительный билет на показ коллекции, картонная бирка на тросе для одежды и вывеска на фасаде магазина — полная система деловых носителей бренда.</p>
+            
+            <div class="docs-grid">
+                <div class="card" onclick="openLightbox('docs.png')">
+                    <img src="docs.png" alt="Приглашение на показ">
+                    <div class="card-label">Приглашение на показ</div>
+                </div>
+                <div class="card" onclick="openLightbox('envelope_front.png')">
+                    <img src="envelope_front.png" alt="Конверт лицевая сторона">
+                    <div class="card-label">Конверт — лицевая</div>
+                </div>
+                <div class="card" onclick="openLightbox('envelope_back.png')">
+                    <img src="envelope_back.png" alt="Конверт оборотная сторона">
+                    <div class="card-label">Конверт — оборотная</div>
+                </div>
+                <div class="card" onclick="openLightbox('tag.png')">
+                    <img src="tag.png" alt="Бирка на тросе">
+                    <div class="card-label">Бирка на тросе</div>
+                </div>
+                <div class="card" onclick="openLightbox('sign.png')">
+                    <img src="sign.png" alt="Вывеска на фасаде">
+                    <div class="card-label">Вывеска на фасаде</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 11 — Merch -->
+    <section class="section" id="merch">
+        <div class="section-inner fade-in">
+            <div class="section-number">11 / Фирменный мерч и экипировка</div>
+            <h2 class="section-title">Фирменный мерч и экипировка</h2>
+            <p class="section-description">Капсульная коллекция мерча и экипировки в фирменном стиле: от верхней одежды до аксессуаров. Все предметы используют систему орнаментов и монограмму бренда.</p>
+            
+            <div class="merch-grid">
+                <div class="card" onclick="openLightbox('puffer.png')">
+                    <img src="puffer.png" alt="Пуховик">
+                    <div class="card-label">Пуховик</div>
+                </div>
+                <div class="card" onclick="openLightbox('beanie.png')">
+                    <img src="beanie.png" alt="Шапка">
+                    <div class="card-label">Шапка</div>
+                </div>
+                <div class="card" onclick="openLightbox('shorts.png')">
+                    <img src="shorts.png" alt="Шорты">
+                    <div class="card-label">Шорты</div>
+                </div>
+                <div class="card" onclick="openLightbox('tshirt_1.png')">
+                    <img src="tshirt_1.png" alt="Футболка 1">
+                    <div class="card-label">Футболка 1</div>
+                </div>
+                <div class="card" onclick="openLightbox('tshirt_2.png')">
+                    <img src="tshirt_2.png" alt="Футболка 2">
+                    <div class="card-label">Футболка 2</div>
+                </div>
+                <div class="card" onclick="openLightbox('mug.png')">
+                    <img src="mug.png" alt="Кружка">
+                    <div class="card-label">Кружка</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Lightbox
+        function openLightbox(src) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Copy Color
+        function copyColor(color) {
+            navigator.clipboard.writeText(color).then(() => {
+                const toast = document.getElementById('copyToast');
+                toast.textContent = `${color} скопирован!`;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        // Fade-in Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Model Viewer Error Handling
+        window.addEventListener('load', () => {
+            const modelViewer = document.getElementById('modelViewer');
+            const modelContainer = document.getElementById('modelContainer');
+            
+            if (modelViewer) {
+                // Check if model-viewer is defined
+                setTimeout(() => {
+                    if (!customElements.get('model-viewer')) {
+                        console.warn('model-viewer не загружен. Проверьте подключение к интернету.');
+                        modelContainer.innerHTML = '<div class="model-error"><div><p style="margin-bottom: 1rem;">⚠️ 3D-модель не загрузилась</p><p style="font-size: 0.8rem;">Возможные причины:</p><ul style="text-align: left; margin-top: 0.5rem; font-size: 0.75rem;"><li>Отсутствует подключение к интернету</li><li>Файл открывается через file:// (нужен веб-сервер)</li><li>Файл card.glb отсутствует в папке</li></ul></div></div>';
+                    }
+                }, 3000);
+
+                modelViewer.addEventListener('error', (event) => {
+                    console.error('Ошибка загрузки модели:', event.detail);
+                    modelContainer.innerHTML = '<div class="model-error"><div><p style="margin-bottom: 1rem;">⚠️ 3D-модель не загрузилась</p><p style="font-size: 0.8rem;">Проверьте наличие файла card.glb в папке проекта</p></div></div>';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
